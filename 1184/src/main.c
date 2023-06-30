@@ -23,6 +23,7 @@ int main(){
     int distanceSize, start, destination;
 
     printf("Digite o numero de paradas:  ");
+5
     scanf("%d", &distanceSize);
     
     int distance[distanceSize];
@@ -35,6 +36,7 @@ int main(){
     printf("Digite a parada de inicio: ");
     scanf("%d", &start);
     printf("Digite a parada de destino: ");
+    scanf("%d", &destination);
 
     int menordistancia=distanceBetweenBusStops(distance,distanceSize,start,destination);
     printf("A menor distancia entre as paradas %d e %d eh %d \n", start, destination,menordistancia);
