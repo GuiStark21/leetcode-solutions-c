@@ -3,7 +3,7 @@
     "configurations": [
         {
             "name": "Debug",
-            "type": "gdb",
+            "type": "cppdbg",
             "request": "launch",
             "args": [],
             "stopAtEntry": false,

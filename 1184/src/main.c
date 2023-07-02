@@ -28,16 +28,18 @@ int main(){
     int distance[distanceSize];
     
     for(int i=0; i<distanceSize; i++){
-        printf("Digite a distancia entre as paradas %d e %d:  ", i, (i+1)%distanceSize);
+        printf("Digite a distancia entre as paradas %d e %d:  ", i, (i+1));
         scanf("%d", &distance[i]);
     }
 
     printf("Digite a parada de inicio: ");
     scanf("%d", &start);
+    start--;
     printf("Digite a parada de destino: ");
     scanf("%d", &destination);
+    destination--;
     int menordistancia=distanceBetweenBusStops(distance,distanceSize,start,destination);
-    printf("A menor distancia entre as paradas %d e %d eh %d \n", start, destination,menordistancia);
+    printf("A menor distancia entre as paradas %d e %d eh %d \n", start+1, destination+1,menordistancia);
 
     return 0;
 }
