@@ -49,11 +49,14 @@ No* inserir(No *raiz, int valor){
     } else{
         if(valor<raiz->valor){
             raiz->left = inserir(raiz->left, valor);
-        } else if(x > raiz->valor){
+        } else if(valor > raiz->valor){
             raiz->right = inserir(raiz->right, valor);
             }
+     }
 
-    }
+    raiz->altura = maior(alturaNo(raiz->left), alturaNo(raiz->right)) +1;
+
+return raiz;
 }
 
 
