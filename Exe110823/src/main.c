@@ -42,6 +42,20 @@ int alturaNo(No *no){
 int fatorBalance(No *no){
     return alturaNo(no->left)-alturaNo(no->right);
 }
+//Inserir nó
+No* inserir(No *raiz, int valor){
+    if(raiz==NULL){
+       return  novoNo(valor);
+    } else{
+        if(valor<raiz->valor){
+            raiz->left = inserir(raiz->left, valor);
+        } else if(x > raiz->valor){
+            raiz->right = inserir(raiz->right, valor);
+            }
+
+    }
+}
+
 
 
 int main(){
