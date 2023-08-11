@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+//Estrutura do nó
+typedef struct node{
+    int valor;
+    int altura;
+    struct node *left , *right;
+}No;
+
+//Cria novo nó
+No* novoNo(int valor){
+    No* novo = malloc(sizeof(No));
+
+    if(novo){
+        novo->valor = valor;
+        novo->altura = 0;
+        novo->left = NULL;
+        novo->right = NULL;
+    }
+    return novo;
+}
+
+//Função que retorna o maior
+int maior(int a, int b){
+    if(a>b){
+        return a;
+    }else{
+        return b;
+    }
+}
+//Função que retorna altura do nó
+int alturaNo(No *no){
+    if(no==NULL){
+        return -1;
+    }else{
+        return no->altura;
+    }
+}
+
+//Função fator balanceamento
+int fatorBalance(No *no){
+    return alturaNo(no->left)-alturaNo(no->right);
+}
+
+
+int main(){
+    int valor;
+    printf("Digite a quantidade de nos\n");
+    scanf("%d", &valor);
+
+    return 0;
+}
