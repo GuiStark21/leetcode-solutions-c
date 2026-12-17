@@ -40,20 +40,28 @@ bool isPalindrome(struct ListNode* head) {
     }
 
     // Inverter a segunda metade da lista a partir do meio
-    struct ListNode* secondHalf = reverseList(slow->next);
+    struct ListNode* secondHalfStart = reverseList(slow->next);
 
     // Comparar a primeira metade com a segunda metade invertida
     struct ListNode* firstHalf = head;
+    struct ListNode* secondHalf = secondHalfStart;
+    bool result = true;
 
     while (secondHalf != NULL) {
-        if (firstHalf->val != secondHalf->val)
-            return false;
+        if (firstHalf->val != secondHalf->val) {
+            result = false;
+            break;
+        }
 
         firstHalf = firstHalf->next;
         secondHalf = secondHalf->next;
     }
 
-    return true;
+    // Desfazer a inversão para devolver a lista ao estado original
+    // (sem isso, parte dos nós fica inacessível e não é liberada)
+    slow->next = reverseList(secondHalfStart);
+
+    return result;
 }
 
 // Função auxiliar para criar um novo nó na lista
